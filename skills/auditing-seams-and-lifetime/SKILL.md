@@ -10,12 +10,17 @@ Tests and proofs look at one call. Whatever no requirement speaks of will break,
 ## Steps
 
 1. **Zones.** For each part (package, program, script, file system, other programs, the person): one sentence for what it promises, one for what it takes for granted.
-2. **Seams.** For each pair of neighbours: what does one take for granted that the other never promised? Always ask these pairs: error / nothing there; empty / missing; partial / whole; old / new version; "done" for the caller / done on the disk; the same file by two names.
+2. **Seams.** For each pair of neighbours: what does one take for granted that the other never promised? Always ask these pairs: error / nothing there; empty / missing; partial / whole; old / new version; "done" for the caller / done on the disk; the same file by two names; "it changed" / "to what".
 3. **Life.** Walk through histories of five steps and more, never single calls: first use, daily use, a cut at any step, a full disk, two computers, two versions, a restored copy, a changed key, the same thing done twice or half, a hundred times the size, the day when it is needed.
    The question at each step: **can a good state be replaced by a worse one while everything says ok?**
 4. **Shared fate.** What is lost together? The copy and its key on one computer, two copies written by one faulty run, the check and the thing it checks made by the same code. For each thing that must survive, name the one event that takes all of it.
-5. **Advice.** Follow the program's own messages as a tired person would. A message that is untrue after a rare error causes the next loss.
-6. **Try it.** A seeded script plays random histories against a small model of what a person expects, with the real program, for about a minute.
+5. **Advice.** Follow the program's own messages as a tired person would. A message that is untrue after a rare error causes the next loss. Write the documented
+   way out of trouble as code, word for word, and let the histories of step 6 use it.
+6. **Try it.** A seeded script plays random histories against a small model of what a person expects, with the real program: a minute first, then thousands.
+   - Judge each item, not the last state: "is each file kept until later runs had a chance to miss it?", not "is a good night kept?".
+   - "It was told" is no excuse without a cause in that history. Else a fault hides behind its own warning.
+   - What the model leaves out, it can't find. List these exceptions, each with the sentence of the documents that allows it.
+   - Plant faults that need several steps. If one isn't found, the histories are too tame. Cut a failure down to its shortest steps before you judge it.
 7. **Requirement.** For each gap: the missing sentence, and where it is held: type, contract, theorem over sequences, test, or a plain warning. A contract of one call can't hold a promise about a sequence.
 
 ## When the list is done
@@ -35,6 +40,10 @@ Requirements can be widened without end. Keep one if a person who uses the progr
 | input and output are one file by two names | A secret key was overwritten with status 0 |
 | the program before it broke off, and the end of input looks the same | A valid encryption of four bytes replaced a good backup with status 0 |
 | the end of a stream is never asked for | A file without its last piece, noticed only on the day it is needed |
+| a doubtful backup is compared with nothing later | A disk first saved on a marked night was never missed, and cleanup removed its only copy with status 0. The random years left marked nights out |
+| another program writes into the same history | restic saved an empty folder with status 0, and the next cleanup removed the last full copy |
+| "his devices changed", and the list can't be fetched | The message went out with the old key, and the stolen phone read it |
+| the documented way back from an old copy | Who followed it lost unsent and waiting messages, and nothing said so |
 
 ## Common mistakes
 
