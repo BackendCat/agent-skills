@@ -43,6 +43,22 @@ Three readers scored the reports without being told which was which. The range i
 
 It is no guarantee: 13 or 14 of the 30 gaps, depending on the reader, were found by no review at all. And the trial has limits that you should know before you trust the numbers: [how it was done](docs/trial.md).
 
+## checking-proof-meaning
+
+**For a proof that people rely on.** What wrong program would still pass?
+Read the theorem before the promise, write down one answer it allows,
+then try the change. The examples use Rattle. The questions apply to
+any proof language.
+
+[Read it](skills/checking-proof-meaning/SKILL.md) or copy the
+`skills/checking-proof-meaning` folder as above.
+
+In a blind trial one reader used the page on two parsers in turnabout
+0.2.1. It predicted that a key could change from q to x and that a
+reader could leave the newline of a film header behind. Both changes
+passed the proof check. Tests caught both. This small trial had no
+comparison group. It shows two ways to tell what the tests add.
+
 ## License
 
 [MIT](LICENSE)
