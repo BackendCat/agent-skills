@@ -36,10 +36,14 @@ A crate's total(derives) leaves out handwritten bodies.
 
 ## Seven ways a true theorem can say too little
 
+These are examples of changes to try in a disposable copy. Check the
+contracts in your version before drawing a conclusion.
+
 1. **Only one direction.** In unsatcert, true implies unsatisfiable.
    A checker that throws away a successful replay and says false can
    satisfy that implication. Can the caller lose a required success?
-2. **Missing premise.** In treelog, smaller size alone cannot give Older.
+2. **Missing premise.** In treelog, a smaller log need not be a prefix
+   of a larger one. The Older relation needs a consistent path.
    follow(2,1,[],zeroRoot,zeroRoot) has no valid path and gives None.
    Which input, state or mode makes the conclusion apply?
 3. **Wrong observation.** DKIM counts canonical bytes. In simple mode
@@ -49,13 +53,13 @@ A crate's total(derives) leaves out handwritten bodies.
 4. **Unspecified alternative.** A signed earlier ratchet message could
    get Malformed instead of TooEarly. Write out every error and the next
    state. Would the caller take the right next step?
-5. **No progress.** A loop inside KDBX Fresh::draw keeps a no-panic
-   claim. Does anything require an answer, including on the empty input?
+5. **No progress.** An infinite loop in the KDBX random byte generator
+   Fresh::draw still satisfies a no-panic claim. Does anything require an answer, including on the empty input?
 6. **Work or order left out.** In passhash, deriving a key before
    TooCostly can give the same answer. Does the proof count work or
    constrain which call can happen first? Try a duplicate call.
-7. **A gap at the caller.** Ratchet can return the staged owner after a
-   client reports a successful save without writing. Follow one call to
+7. **A gap at the caller.** Ratchet can hand back the updated state
+   after a client reports a successful save without writing. Follow one call to
    the outside. Who checks the arguments, write, status or displayed text?
 
 ## Cheap replay

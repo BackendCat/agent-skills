@@ -1,6 +1,6 @@
 # agent-skills
 
-Instructions for coding agents. One goes in here only after a blind trial showed that it helps.
+Instructions for coding agents that review programs and proofs. Both methods can miss serious faults. Only the first trial included a comparison group.
 
 ## auditing-seams-and-lifetime
 
@@ -14,51 +14,57 @@ A reviewer usually reads one function after another. This makes the agent look b
 2. What happens over five steps and more: a crash in between, a full disk, two computers, an old copy restored, the same thing done twice?
 3. At each step: can a good state be replaced by a worse one while everything says "ok"?
 
-It ends with the missing sentence for each gap, and whether a type, a test or a warning should hold it.
+For each gap, the reviewer states what must stay true and whether a type, a test or a warning can address it.
 
-[Read it](skills/auditing-seams-and-lifetime/SKILL.md): one page.
+[Read the instructions](skills/auditing-seams-and-lifetime/SKILL.md) or see [how a checked backup can lose a file during cleanup](docs/gaps.md#b2-a-check-passes-on-a-half-finished-copy).
 
 ### Install
 
-For Claude Code:
+For Claude Code, start in an empty folder. This installs the skill for all your projects. If the destination exists, the copy stops. Compare your version with the download before replacing it.
 
 ```sh
+(
+set -e
 git clone https://github.com/BackendCat/agent-skills
+skill=auditing-seams-and-lifetime
 mkdir -p ~/.claude/skills
-cp -r agent-skills/skills/auditing-seams-and-lifetime ~/.claude/skills/
+mkdir ~/.claude/skills/"$skill"
+cp agent-skills/skills/"$skill"/SKILL.md ~/.claude/skills/"$skill"/
+)
 ```
 
-Then ask: "Audit the seams and the lifetime of this before we release it." Any other agent can be told to read the file: it is plain text and needs no tools.
+Then ask the agent to audit how the parts of your program work together and what happens to the data over time. Other agents can read the file as plain text. The trial used reading alone. Running the tests in step 6 needs a disposable environment with made-up data.
 
 ### Does it help?
 
-In our trial, yes. We took six of our own programs and 30 ways to lose something that long audits had found in them. The same model reviewed each program four times, twice with the [version of the page we tested](https://github.com/BackendCat/agent-skills/blob/dcb30f753f6aa1eac3fca26a332447a770768ce6/skills/auditing-seams-and-lifetime/SKILL.md) and twice without.
+In our trial, yes. We took six of our own programs and 30 ways to lose something that long audits had found in them. The same model reviewed each program four times, twice with an [earlier version of the page](https://github.com/BackendCat/agent-skills/blob/dcb30f753f6aa1eac3fca26a332447a770768ce6/skills/auditing-seams-and-lifetime/SKILL.md) and twice without.
 
 | | with the page | without |
 |---|---|---|
-| found of the known gaps | 46 to 53 % | 17 % |
+| share of possible points | 46 to 53 % | 17 % |
 | time for a review | 6 min 51 s | 5 min 16 s |
 
-Three readers scored the reports without being told which was which. The range is where they differ. In 11 of 12 pairs the review with the page found more, and in one both found the same.
+Three readers scored the reports. A finding earned one point for both the cause and the loss, or half a point for part of the answer. The range shows where the readers disagreed. They could guess which reports used the page. In 11 of 12 pairs the review with the page scored higher. One pair tied.
 
 Depending on the reader, 13 or 14 of the 30 gaps went undetected in every review. Read [how the trial worked and what it cannot tell you](docs/trial.md).
-We describe [29 of the 30 gaps and all 18 traps](docs/gaps.md). One gap still awaits repair.
+We describe [29 gaps and all 18 false alarms used to test the reviewers](docs/gaps.md). One gap was withheld pending a repair.
 
 ## checking-proof-meaning
 
 **For a proof that people rely on.** What wrong program would still pass?
-Read the theorem before the promise, write down one answer it allows,
-then try the change. The examples use Rattle. The questions apply to
-any proof language.
+Read the theorem before the documentation. Write down a wrong answer
+the theorem allows, then try that change in a disposable copy.
+The examples use Rattle. The questions apply to any proof language.
 
-[Read it](skills/checking-proof-meaning/SKILL.md) or copy the
-`skills/checking-proof-meaning` folder as above.
+[Read it](skills/checking-proof-meaning/SKILL.md) or use the
+install block in a new folder with `skill=checking-proof-meaning`.
 
-In a blind trial one reader used the page on two parsers in turnabout
-0.2.1. It predicted that a key could change from q to x and that a
-reader could leave the newline of a film header behind. Both changes
-passed the proof check. Tests caught both. This small trial had no
-comparison group. It shows two ways to tell what the tests add.
+One reviewer tried the page on two parsers in the terminal viewer
+turnabout 0.2.1. The reviewer predicted that pressing q could
+register as x and that the video parser could leave a newline before
+the next frame. Both changes passed the proof check. Tests caught
+both. This small trial had no comparison group. It shows two ways
+to tell what the tests add.
 
 [Try the kiosk example](examples/wrong-answer). Predict which change the
 proof catches and which wrong answer reaches the screen.
