@@ -8,7 +8,7 @@ Each program had four reviews. Two used the [skill page](../skills/auditing-seam
 - Three readers scored each review. Where they differed, the count from the two who agreed comes before the slash. The third reader's count follows it.
 - **Traps** were plausible but false claims. The lines below explain what actually happens.
 
-Each section gives the version reviewed and the latest public release on 26 December 2026.
+Each section gives the version reviewed and the public release we checked on 26 December 2026. A newer one may be out by now.
 **Repaired** means the program, example or script changed. **Warning** means the guide now spells out the risk.
 **Use** means only the user can decide what must work. Gaps awaiting repair keep their numbers only.
 
