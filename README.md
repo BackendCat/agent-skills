@@ -1,6 +1,6 @@
 # agent-skills
 
-Instructions for coding agents that review programs and proofs. Both methods can miss serious faults. Only the first trial included a comparison group.
+Instructions for coding agents that review programs and proofs. Both methods can miss serious faults. Only the audit was tested with and without the instructions.
 
 ## auditing-seams-and-lifetime
 
