@@ -24,14 +24,13 @@ For Claude Code, start in an empty folder. This installs the skill for all your 
 
 ```sh
 (
-set -e
-git clone https://github.com/BackendCat/agent-skills
+git clone https://github.com/BackendCat/agent-skills || exit 1
 skill=auditing-seams-and-lifetime
-mkdir -p ~/.claude/skills
-tmp=$(mktemp ~/.claude/skills/.copy.XXXXXXXX)
+mkdir -p ~/.claude/skills || exit 1
+tmp=$(mktemp ~/.claude/skills/.copy.XXXXXXXX) || exit 1
 trap 'rm -f "$tmp"' EXIT
-cp agent-skills/skills/"$skill"/SKILL.md "$tmp"
-mkdir ~/.claude/skills/"$skill"
+cp agent-skills/skills/"$skill"/SKILL.md "$tmp" || exit 1
+mkdir ~/.claude/skills/"$skill" || exit 1
 mv "$tmp" ~/.claude/skills/"$skill"/SKILL.md
 )
 ```
