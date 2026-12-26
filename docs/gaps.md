@@ -1,16 +1,20 @@
 # The 30 gaps in the review trial
 
-Each program had four reviews. Two used the [skill page](../skills/auditing-seams-and-lifetime/SKILL.md) and two did without it.
+We describe 29 of the 30 gaps. One Ratchet gap still awaits repair.
+
+Each program had four reviews. Two used the [skill page as it stood during the trial](https://github.com/BackendCat/agent-skills/blob/dcb30f753f6aa1eac3fca26a332447a770768ce6/skills/auditing-seams-and-lifetime/SKILL.md) and two did without it.
 [How the trial worked](trial.md) explains what the reviewers could see.
 
-- **Named** means the page asks about this kind of mistake.
+- **Named** means the page asked about this kind of mistake.
 - **With** and **Without** count reviews that found both the cause and the loss. A partial finding earned half a point.
 - Three readers scored each review. Where they differed, the count from the two who agreed comes before the slash. The third reader's count follows it.
 - **Traps** were plausible but false claims. The lines below explain what actually happens.
 
 Each section gives the version reviewed and the public release we checked on 26 December 2026. A newer one may be out by now.
-**Repaired** means the program, example or script changed. **Warning** means the guide now spells out the risk.
-**Use** means only the user can decide what must work. Gaps awaiting repair keep their numbers only.
+
+- **Repaired** (13) means the program, example or script changed.
+- **Warning** (15) means the guide now spells out the risk.
+- **Use** (1) means only the user can decide what must work.
 
 ## Rejoin
 
@@ -65,13 +69,15 @@ After a crash it could neither read that file nor create it again. No earlier ed
 ## Rattlic
 
 Rattlic backs up files. Each snapshot lists what one backup saved. Cleanup can remove old snapshots and then discard data that none of the remaining snapshots need.
-The trial used [0.4.0](https://github.com/BackendCat/rattlic/tree/v0.4.0). We checked [0.5.0](https://github.com/BackendCat/rattlic/tree/v0.5.0).
+The trial used [0.4.0](https://github.com/BackendCat/rattlic/tree/v0.4.0). We checked through [0.6.0](https://github.com/BackendCat/rattlic/tree/v0.6.0).
 
 | Gap | Named | With | Without | Outcome |
 |---|---|---|---|---|
 | B1 | yes | 0 | 0 | Repaired |
 | B2 | yes | 0 / 1 + 1 partial | 0 | Warning |
 | B3 | no | 2 | 0 | Repaired |
+| B4 | yes | 0 | 0 | Repaired |
+| B5 | no | 0 | 0 | Repaired |
 
 ### B1. A new backup hides a missing folder
 
@@ -91,9 +97,18 @@ One computer saved a partial backup after failing to read a file.
 Another computer finished its own backup successfully and ran cleanup for both. Keeping just the latest snapshot cost the first computer its last good copy of that file.
 [Since 0.5.0](https://github.com/BackendCat/rattlic/blob/v0.5.0/CHANGELOG.md#L7-L11) cleanup skips a group of paths on a computer if its latest backup is marked incomplete.
 
-**B4.** not published yet: the repair comes first
+### B4. A retry costs the last good copy
 
-**B5.** not published yet: the repair comes first
+Someone overwrote a file by mistake. The next backup saved the changed file but returned status 2 when it could not write its report.
+A script tried again. With `--keep-last 2`, cleanup kept two snapshots of the changed file and removed the last good copy.
+[Since 0.6.0](https://github.com/BackendCat/rattlic/blob/v0.6.0/docs/commands.md#L523-L524) status 4 means the repository changed but the report failed. Check what was saved before trying again.
+
+### B5. Cleanup removes a snapshot the preview said would stay
+
+With two snapshots, `forget --dry-run --keep-last 1` listed only the older one for removal.
+After another backup, `forget --keep-last 1` removed both, including the one the user meant to keep.
+[Since 0.6.0](https://github.com/BackendCat/rattlic/blob/v0.6.0/docs/commands.md#L396-L399) the preview prints a command with the full ids of just the snapshots selected for removal.
+That command bypasses the retention rules. Stop other writers and repeat the preview after any change.
 
 **Traps**
 

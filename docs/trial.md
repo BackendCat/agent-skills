@@ -1,6 +1,6 @@
 # The trial of auditing-seams-and-lifetime
 
-26 December 2026. The text that was tried is the one in this repository, to the letter.
+26 December 2026. Half the reviews used [this version of the page](https://github.com/BackendCat/agent-skills/blob/dcb30f753f6aa1eac3fca26a332447a770768ce6/skills/auditing-seams-and-lifetime/SKILL.md). The page has since changed.
 
 ## How
 
@@ -38,4 +38,4 @@ Points for each program, both reviews together, at most 10. The first number is 
 - **The first trial showed nothing.** Its gaps were planted and too easy: all 16 reviews found all of them. So we made this one, with real gaps.
 - Each review took about seven minutes, though 30 were allowed. More time may change the picture.
 
-[The list of gaps and traps](gaps.md) gives the scores for each published gap and tells what changed. Gaps awaiting repair keep their numbers only.
+[The list of gaps and traps](gaps.md) gives the scores for 29 gaps and tells what changed. The totals include all 30. Only R5 awaits repair.

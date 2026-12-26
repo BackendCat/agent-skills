@@ -32,7 +32,7 @@ Then ask: "Audit the seams and the lifetime of this before we release it." Any o
 
 ### Does it help?
 
-In our trial, yes. We took six of our own released programs and 30 ways to lose something that long audits had found in them. The same model reviewed each program four times, twice with this page and twice without.
+In our trial, yes. We took six of our own programs and 30 ways to lose something that long audits had found in them. The same model reviewed each program four times, twice with the [version of the page we tested](https://github.com/BackendCat/agent-skills/blob/dcb30f753f6aa1eac3fca26a332447a770768ce6/skills/auditing-seams-and-lifetime/SKILL.md) and twice without.
 
 | | with the page | without |
 |---|---|---|
@@ -41,7 +41,8 @@ In our trial, yes. We took six of our own released programs and 30 ways to lose 
 
 Three readers scored the reports without being told which was which. The range is where they differ. In 11 of 12 pairs the review with the page found more, and in one both found the same.
 
-It is no guarantee: 13 or 14 of the 30 gaps, depending on the reader, were found by no review at all. And the trial has limits that you should know before you trust the numbers: [how it was done](docs/trial.md). See also [the gaps and traps](docs/gaps.md).
+Depending on the reader, 13 or 14 of the 30 gaps went undetected in every review. Read [how the trial worked and what it cannot tell you](docs/trial.md).
+We describe [29 of the 30 gaps and all 18 traps](docs/gaps.md). One gap still awaits repair.
 
 ## checking-proof-meaning
 
