@@ -60,6 +60,9 @@ reader could leave the newline of a film header behind. Both changes
 passed the proof check. Tests caught both. This small trial had no
 comparison group. It shows two ways to tell what the tests add.
 
+[Try the kiosk example](examples/wrong-answer). Predict which change the
+proof catches and which wrong answer reaches the screen.
+
 ## License
 
 [MIT](LICENSE)
