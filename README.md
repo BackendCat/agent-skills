@@ -41,7 +41,7 @@ In our trial, yes. We took six of our own released programs and 30 ways to lose 
 
 Three readers scored the reports without being told which was which. The range is where they differ. In 11 of 12 pairs the review with the page found more, and in one both found the same.
 
-It is no guarantee: 13 or 14 of the 30 gaps, depending on the reader, were found by no review at all. And the trial has limits that you should know before you trust the numbers: [how it was done](docs/trial.md).
+It is no guarantee: 13 or 14 of the 30 gaps, depending on the reader, were found by no review at all. And the trial has limits that you should know before you trust the numbers: [how it was done](docs/trial.md). See also [the gaps and traps](docs/gaps.md).
 
 ## checking-proof-meaning
 

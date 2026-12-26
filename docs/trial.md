@@ -38,4 +38,4 @@ Points for each program, both reviews together, at most 10. The first number is 
 - **The first trial showed nothing.** Its gaps were planted and too easy: all 16 reviews found all of them. So we made this one, with real gaps.
 - Each review took about seven minutes, though 30 were allowed. More time may change the picture.
 
-The list of the gaps is not here yet. Some of them are in versions that people use, and the repairs come first.
+[The list of gaps and traps](gaps.md) gives the scores for each published gap and tells what changed. Gaps awaiting repair keep their numbers only.
