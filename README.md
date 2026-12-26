@@ -28,8 +28,11 @@ set -e
 git clone https://github.com/BackendCat/agent-skills
 skill=auditing-seams-and-lifetime
 mkdir -p ~/.claude/skills
+tmp=$(mktemp ~/.claude/skills/.copy.XXXXXXXX)
+trap 'rm -f "$tmp"' EXIT
+cp agent-skills/skills/"$skill"/SKILL.md "$tmp"
 mkdir ~/.claude/skills/"$skill"
-cp agent-skills/skills/"$skill"/SKILL.md ~/.claude/skills/"$skill"/
+mv "$tmp" ~/.claude/skills/"$skill"/SKILL.md
 )
 ```
 
